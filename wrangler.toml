@@ -1,0 +1,14 @@
+name = "fox-station"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+# 投稿文件存放（私有，不公开访问）
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "fox-uploads"
+
+# 投稿记录
+[[d1_databases]]
+binding = "DB"
+database_name = "fox-submissions"
+database_id = "TBD"
