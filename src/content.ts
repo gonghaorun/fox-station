@@ -143,41 +143,7 @@ export const heatRows = [
   { label: '本周峰值', value: 4002, width: '100%' },
 ]
 
-/** 打卡/贡献榜行数据类型 */
-export type BoardRow = { name: string; points: string; streak: string }
-
-/** 本周打卡榜数据 */
-export const weeklyBoard: BoardRow[] = [
-  { name: '星河不入梦', points: '1,286', streak: '连续 63 天' },
-  { name: '晚八点见', points: '1,142', streak: '连续 41 天' },
-  { name: '阿柚', points: '986', streak: '连续 88 天' },
-  { name: '小满', points: '874', streak: '连续 27 天' },
-  { name: '灯下听雨', points: '812', streak: '连续 35 天' },
-]
-
-/** 累计打卡榜数据 */
-export const allTimeBoard: BoardRow[] = [
-  { name: '晚八点见', points: '12,408', streak: '连续 41 天' },
-  { name: '星河不入梦', points: '11,932', streak: '连续 63 天' },
-  { name: '阿柚', points: '10,876', streak: '连续 88 天' },
-  { name: '灯下听雨', points: '9,204', streak: '连续 35 天' },
-  { name: '小满', points: '8,731', streak: '连续 27 天' },
-]
-
-/** 打卡与贡献榜板块：标题、说明、按钮、切换标签、表头文字 */
-export const board = {
-  tag: '打卡与贡献榜',
-  titleLead: '谁在一直',
-  titleTail: '亮着灯。',
-  desc: '积分 = 打卡 1 分 + 项目贡献每 10 元 1 分。榜单只做记录，平台不代收任何款项。',
-  cta: '查看完整榜单',
-  tabs: [
-    { key: 'week' as const, label: '本周榜' },
-    { key: 'all' as const, label: '累计榜' },
-  ],
-  topLabel: 'TOP 5',
-  pointsLabel: '积分',
-}
+/** 打卡与贡献榜已改为实时接口（checkin_board）渲染，不再保留写死的示例榜单 */
 
 /** 应援项目公示板块：主项目、账目、动态、其他项目卡片 */
 export const projects = {
@@ -600,9 +566,6 @@ export const contentGroups = {
   checkin,
   weekDays,
   heatRows,
-  weeklyBoard,
-  allTimeBoard,
-  board,
   projects,
   dataSection,
   posterStrip,

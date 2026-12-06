@@ -900,7 +900,7 @@ export default function AdminPage() {
               />
               {jsonError ? <p className="mt-2 text-xs text-brand-deep">JSON 有误：{jsonError}</p> : null}
               <p className="mt-3 text-[11px] leading-5 text-muted">
-                打卡榜（weeklyBoard / allTimeBoard）、应援项目（projects）等复杂结构都在这里改。数组里增加一项就是新增一条。
+                应援项目（projects）等复杂结构都在这里改。数组里增加一项就是新增一条。打卡榜由实时数据生成，无需在这里维护。
               </p>
             </details>
 
