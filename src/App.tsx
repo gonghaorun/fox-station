@@ -245,16 +245,33 @@ function Footer() {
               </a>
             </nav>
           </div>
-          <p className="font-mono tracking-[0.08em]">
-            {filing.enabled ? filing.footnote : footer.footnote}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono tracking-[0.08em]">
+            <span>{filing.enabled ? filing.footnote : footer.footnote}</span>
             {footer.icp ? (
               <a
                 href="https://beian.miit.gov.cn/"
                 target="_blank"
                 rel="noreferrer"
-                className="ml-3 underline-offset-4 transition-colors hover:text-cream hover:underline"
+                className="underline-offset-4 transition-colors hover:text-cream hover:underline"
               >
                 {footer.icp}
+              </a>
+            ) : null}
+            {footer.police ? (
+              <a
+                href="https://beian.mps.gov.cn/"
+                target="_blank"
+                rel="noreferrer"
+                title="全国互联网安全管理服务平台"
+                className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-cream hover:underline"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}gongan.png`}
+                  alt="公安备案图标"
+                  aria-hidden="true"
+                  className="h-3.5 w-auto"
+                />
+                {footer.police}
               </a>
             ) : null}
           </p>

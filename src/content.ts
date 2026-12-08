@@ -255,6 +255,8 @@ export const footer = {
   footnote: '瞬间与照片为示例 · 投稿已接入真实审核',
   /** ICP 备案号：域名备案通过后填写，如「沪ICP备2026000000号-1」；留空则不显示 */
   icp: '鲁ICP备2026075230号-1',
+  /** 公安联网备案号：审核通过后填写，如「鲁公网安备37010000000000号」；留空则不显示 */
+  police: '鲁公网安备37048102007046号',
 }
 
 /** 移动端底部导航：首页 / 瞬间 */
@@ -663,6 +665,8 @@ const defaultFanZones = fanZones.map((zone) => ({ ...zone }))
 // 首屏三项数据与卡片数据的兜底值同样以源码为准，避免旧发布把假的粉丝数带回来
 const defaultHeroStats = hero.stats.map((item) => ({ ...item }))
 const defaultStageStats = stagePass.stats.map((item) => ({ ...item }))
+// 备案号属于必须与实际备案一致的信息，不允许被空值或旧发布覆盖
+const defaultFilingNos = { icp: footer.icp, police: footer.police }
 
 if (runtimeContent) {
   for (const [key, value] of Object.entries(runtimeContent)) {
@@ -693,6 +697,8 @@ if (runtimeContent) {
   }
   adminZones.splice(0, adminZones.length, ...defaultAdminZones)
   fanZones.splice(0, fanZones.length, ...defaultFanZones)
+  footer.icp = defaultFilingNos.icp
+  footer.police = defaultFilingNos.police
 }
 
 // 通知固定排在最前并按顺序重排编号，避免旧草稿或旧发布把顺序带回去
