@@ -6,8 +6,8 @@ import { useEffect, useRef } from 'react'
  * 尊重 prefers-reduced-motion：直接呈现最终状态。
  */
 const LINES: { text: string; accent?: boolean }[][] = [
-  [{ text: '灯亮起的' }, { text: '那一刻，' }],
-  [{ text: '所有等待' }, { text: '都有了' }, { text: '回声。', accent: true }],
+  [{ text: '有了' }, { text: '爱狸' }, { text: '力量，' }],
+  [{ text: '福克斯' }, { text: '发力' }, { text: '变强', accent: true }],
 ]
 
 export default function TaglineReveal() {
