@@ -9,11 +9,54 @@ import {
   stagePass,
 } from './content'
 import { AdminUploadPage, ContentZones, CreationPage, callApi } from './zones'
+import AmbientField from './components/AmbientField'
 import { FALLBACK_PHOTOS, discoverPhotos } from './lib/photos'
 
 const AdminPage = lazy(() => import('./admin'))
 const MePage = lazy(() => import('./me'))
 const StudioPage = lazy(() => import('./studio'))
+
+/** 滚动渐入：元素进入视口后加 is-in，只触发一次；无 JS 时内容照常可见 */
+function useRevealOnScroll() {
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.add('reveal-ready')
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+    )
+
+    const observeAll = () => {
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)').forEach((el) => io.observe(el))
+    }
+    observeAll()
+
+    // 分区内容可能异步渲染，用 rAF 合并后补观察
+    let scheduled = false
+    const mo = new MutationObserver(() => {
+      if (scheduled) return
+      scheduled = true
+      window.requestAnimationFrame(() => {
+        scheduled = false
+        observeAll()
+      })
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+
+    return () => {
+      mo.disconnect()
+      io.disconnect()
+      root.classList.remove('reveal-ready')
+    }
+  }, [])
+}
 
 function useStreamerPhoto(minMs = 7000, maxMs = 15000, offset = 0) {
   const [photos, setPhotos] = useState<string[]>(FALLBACK_PHOTOS)
@@ -107,7 +150,7 @@ function StagePass({
   ]
 
   return (
-    <div className="stage-pass rise relative overflow-hidden rounded-[26px] border border-line">
+    <div className="stage-pass surface-glass spring-in sheen relative overflow-hidden rounded-[26px] border border-line">
       <div className="flex items-center justify-between border-b border-line/80 px-5 py-3.5">
         <span className="font-mono text-[11px] tracking-[0.2em] text-muted">{stagePass.passNo}</span>
         <span className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-brand">
@@ -458,6 +501,7 @@ export default function App() {
   const rotatingPhoto = useStreamerPhoto()
   const heroPhoto = liveStats?.coverUrl || rotatingPhoto
   const pageScrollRef = useRef<HTMLDivElement>(null)
+  useRevealOnScroll()
 
   // 标题艺术字体：由后台「外观与字体」控制
   useEffect(() => {
@@ -583,8 +627,9 @@ export default function App() {
         <section
           data-slide
           data-label="首屏"
-          className="hero-glow relative flex min-h-[calc(100dvh-7.5rem)] flex-col justify-center overflow-hidden md:min-h-[calc(100dvh-4rem)]"
+          className="hero-glow mesh-bg relative flex min-h-[calc(100dvh-7.5rem)] flex-col justify-center overflow-hidden md:min-h-[calc(100dvh-4rem)]"
         >
+          <AmbientField className="pointer-events-none absolute inset-0 h-full w-full" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <img
               key={heroPhoto}

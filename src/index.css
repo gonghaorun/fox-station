@@ -474,3 +474,143 @@ body {
 .text-brand {
   color: var(--color-brand-deep);
 }
+
+/* ===================== 材质层 ===================== */
+:root {
+  --shadow-1: 0 1px 2px rgba(122, 62, 78, 0.04), 0 2px 8px rgba(122, 62, 78, 0.05);
+  --shadow-2: 0 2px 6px rgba(122, 62, 78, 0.05), 0 10px 26px rgba(122, 62, 78, 0.07);
+  --shadow-3: 0 4px 12px rgba(122, 62, 78, 0.06), 0 20px 48px rgba(122, 62, 78, 0.1);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+/* 磨砂纸卡：奶油白半透明 + 柔阴影 + 顶部高光，替代纯色卡片 */
+.surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 252, 253, 0.66));
+  backdrop-filter: blur(14px) saturate(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(1.04);
+  box-shadow: var(--highlight), var(--shadow-2);
+}
+
+/* 毛玻璃：更通透，用于首屏主卡与浮层 */
+.surface-glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.62), rgba(255, 233, 239, 0.4));
+  backdrop-filter: blur(24px) saturate(1.16);
+  -webkit-backdrop-filter: blur(24px) saturate(1.16);
+  box-shadow: var(--highlight), var(--shadow-3);
+}
+
+/* 渐变网格：多层柔光叠加，给整页一层空气感底色 */
+.mesh-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.mesh-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 82% 6%, rgba(255, 155, 179, 0.26), transparent 68%),
+    radial-gradient(38% 34% at 8% 22%, rgba(255, 196, 210, 0.22), transparent 70%),
+    radial-gradient(52% 40% at 50% 96%, rgba(255, 176, 196, 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(255, 245, 247, 0.2), rgba(255, 232, 236, 0.34));
+}
+
+/* ===================== 滚动渐入 ===================== */
+/* 只有 JS 就绪（html.reveal-ready）后才隐藏，避免脚本失效时内容不可见 */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+html.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1),
+    translate 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ===================== 弹性入场与呼吸 ===================== */
+@keyframes springUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.spring-in {
+  animation: springUp 0.82s cubic-bezier(0.22, 0.9, 0.3, 1.08) both;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.float-slow {
+  animation: floatY 9.5s ease-in-out infinite;
+}
+
+/* 卡片悬停高光扫过：只在不影响阅读的指针设备上启用 */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 66%
+  );
+  transform: translateX(-130%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheen:hover::after {
+    transform: translateX(130%);
+    transition: transform 0.95s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+/* 极淡的边框描边光，用于强调可交互区域的层次 */
+.hairline {
+  box-shadow: var(--highlight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .spring-in,
+  .float-slow {
+    animation: none;
+  }
+
+  .sheen::after {
+    display: none;
+  }
+}

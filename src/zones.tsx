@@ -703,6 +703,7 @@ function ZoneBlock({ category }: { category: string }) {
     return (
       <div
         id={`zone-${category}`}
+        data-reveal
         className="scroll-mt-24 rounded-2xl border border-dashed border-line bg-ink-2/20 px-4 py-3"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -716,7 +717,11 @@ function ZoneBlock({ category }: { category: string }) {
     )
   }
   return (
-    <div id={`zone-${category}`} className="scroll-mt-24 rounded-2xl border border-line bg-ink-2/40 p-4 md:p-6">
+    <div
+      id={`zone-${category}`}
+      data-reveal
+      className="surface scroll-mt-24 rounded-2xl border border-line p-4 md:p-6"
+    >
       <ZoneHead
         index={zone.index}
         en={zone.en}
