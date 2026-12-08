@@ -10,6 +10,8 @@ import {
 } from './content'
 import { AdminUploadPage, ContentZones, CreationPage, callApi } from './zones'
 import AmbientField from './components/AmbientField'
+import TaglineReveal from './components/TaglineReveal'
+import { PointerGlow, SparkBurst } from './components/AmbientDelight'
 import { FALLBACK_PHOTOS, discoverPhotos } from './lib/photos'
 
 const AdminPage = lazy(() => import('./admin'))
@@ -718,6 +720,10 @@ export default function App() {
           </div>
         </section>
 
+        <div data-slide data-label="标语" className="flex min-h-[calc(100dvh-7.5rem)] flex-col justify-center md:min-h-[calc(100dvh-4rem)]">
+          <TaglineReveal />
+        </div>
+
         <div data-slide data-label="内容分区" className="flex min-h-[calc(100dvh-7.5rem)] flex-col justify-center md:min-h-[calc(100dvh-4rem)]">
           <ContentZones />
         </div>
@@ -727,6 +733,8 @@ export default function App() {
       </main>
 
       <PageNav scrollRef={pageScrollRef} />
+      <PointerGlow />
+      <SparkBurst />
       {showDisclaimer ? <DisclaimerModal onAgree={acceptDisclaimer} /> : null}
     </div>
   )
